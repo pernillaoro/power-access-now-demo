@@ -1,0 +1,6 @@
+# SITE_ADDRESS=":80"            -> plain HTTP on the VM's IP address
+# SITE_ADDRESS="map.example.se" -> HTTPS with a free certificate (DNS must point at the VM)
+{$SITE_ADDRESS}
+
+encode gzip
+reverse_proxy api:8000

@@ -1,0 +1,356 @@
+# Property Power Scan source registry (Requirement 17.1, 17.2).
+# Generated from brief property-power-scan-spec.md §9; no source list existed in the repo.
+#
+# Fields per source:
+#   id            stable key used by --sources and in state keys (<id>|<url>)
+#   priority      brief §9 priority (int)
+#   name          display name written to Coverage / Source(s)
+#   kind          Rent | Buy | both  (per-entry-point kind may refine this, incl. "Buy (land)")
+#   method        sitemap | list-pages | json-api | keyword-search | browser-export | skip
+#   base_url      scheme + host; robots.txt is read from here (Req 18.1)
+#   entry_points  list of start URLs (or {url, kind} objects); empty for skip
+#   url_pattern   regex a sitemap <loc> / anchor href must match to count as a listing
+#   notes         free text copied to Coverage Notes when relevant
+#   reason        required when method is skip; written to Coverage (Req 17.3, 19.2)
+#
+# Sources with method `skip` are never contacted.
+
+sources:
+  - id: objektvision
+    priority: 1
+    name: Objektvision
+    kind: both
+    method: browser-export
+    base_url: https://objektvision.se
+    # Req 17.7/17.8: the pipeline never requests objektvision.se itself. A human
+    # exports listings from a signed-in browser session to this file (path is
+    # relative to EnergyAds/powerscan/). Missing file -> Coverage "No".
+    export_file: input/objektvision_export.csv
+    # Entry points the human browser session walks (40 cards per page, &p=N).
+    entry_points:
+      - { url: 'https://objektvision.se/lista?t=8&iar=1000', kind: Rent }
+      - { url: 'https://objektvision.se/lista?t=10&iar=1000', kind: Buy }
+      - { url: 'https://objektvision.se/lista?t=90', kind: Buy (land) }
+    keyword_search:
+      param: tx            # &tx=<word> for t=8 and t=10
+      list_types: [8, 10]
+      words: [ampere, amp, nätstation, transformatorstation, transformator, högspänning,
+              mellanspänning, elkapacitet, kraftförsörjning, huvudsäkring, strömkapacitet,
+              elanslutning, eleffekt, uppsäkrad, datacenter, serverhall, elcentral,
+              effektabonnemang, abonnerad]
+    page_param: p
+    page_size: 40
+    card_selector: a.ov--list-item
+    url_pattern: '/Beskriv/\d+'
+    description_markers: { start: Beskrivning, end: Ditt meddelande }
+    address_from: 'meta[property=og:title]'
+    notes: >-
+      Cloudflare bot check blocks scripts; must be collected in a real signed-in browser.
+      Background tabs sleep, so the browser session saves progress per listing and resumes.
+
+  - id: lokalguiden
+    priority: 2
+    name: Lokalguiden
+    kind: Rent
+    method: list-pages
+    base_url: https://www.lokalguiden.se
+    entry_points:
+      - 'https://www.lokalguiden.se/lediga-lokaler/?sort%5Blast_published_at%5D=desc&page={page}'
+    page_size: 30
+    url_pattern: '/lokal/[^/?#]+'
+    description_markers: { start: Visa alla bilder, end: Missa inte dessa lokaler }
+    detail_fields: { published: 'Publicerad:', type: 'Typ:', rent: 'Hyra:', landlord: 'Uthyrare & kontaktpersoner' }
+    # Req 17.9: fetch the detail page only when card area >= 1000 m² or the type is one of these.
+    prefilter:
+      min_area_m2: 1000
+      types: [Produktionslokal, Lagerlokal, Verkstad, Logistiklokal, Industri, Övrig lokal, Mark]
+    notes: >-
+      Detail pages embed `var singlePremises = {...}` (see scraping/scrape_lokalguiden.py).
+      Only on-site filters are Hiss and Parkering; there is no power filter.
+
+  - id: vasakronan
+    priority: 3
+    name: Vasakronan
+    kind: Rent
+    method: sitemap
+    base_url: https://vasakronan.se
+    entry_points: ['https://vasakronan.se/sitemap_index.xml']
+    url_pattern: '/lediga-lokaler/objekt/'
+    child_sitemap_pattern: 'rental-object'
+    notes: Area is in the title (e.g. "- 179 m2").
+
+  - id: castellum
+    priority: 4
+    name: Castellum
+    kind: Rent
+    method: sitemap
+    base_url: https://www.castellum.se
+    entry_points: ['https://www.castellum.se/sitemap.xml']
+    url_pattern: '/lediga-lokaler/[^/]+/[^/]+-\d+-kvm/?$'
+    notes: Area is in the URL slug (-<N>-kvm).
+
+  - id: balder
+    priority: 5
+    name: Balder
+    kind: Rent
+    method: sitemap
+    base_url: https://www.balder.se
+    entry_points: ['https://www.balder.se/sitemap.xml']
+    url_pattern: '/lokaler/[0-9a-fA-F-]{36}'
+    notes: Sitemap holds only a subset of the listings (known gap).
+
+  - id: fabege
+    priority: 6
+    name: Fabege
+    kind: Rent
+    method: list-pages
+    base_url: https://www.fabege.se
+    entry_points: ['https://www.fabege.se/lediga-lokaler/?page={page}&pastpage={prev_page}']
+    anchor_text_contains: kvm
+    exclude_href_contains: cow-
+    notes: Listing anchors are those whose text contains "kvm"; skip co-working links (cow-).
+
+  - id: blocket
+    priority: 7
+    name: Blocket
+    kind: both
+    method: skip
+    base_url: https://www.blocket.se
+    entry_points: []
+    reason: Premises category removed (redirects to Torget). Re-check quarterly.
+
+  - id: hemnet
+    priority: 8
+    name: Hemnet
+    kind: Buy
+    method: skip
+    base_url: https://www.hemnet.se
+    entry_points: []
+    reason: Cloudflare bot check and residential focus. Enable only with permission.
+
+  - id: vakanser
+    priority: 9
+    name: Vakanser.se
+    kind: Rent
+    method: skip
+    base_url: https://www.vakanser.se
+    entry_points: []
+    reason: Now a jobs site; no premises listings.
+
+  - id: wihlborgs
+    priority: 10
+    name: Wihlborgs
+    kind: Rent
+    method: sitemap
+    base_url: https://www.wihlborgs.se
+    entry_points: ['https://www.wihlborgs.se/sitemap.xml']
+    url_pattern: '/sv/lediga-lokaler/[^/]+/[^/]+/[^/]+/[^/]+/?$'
+    town_from_path: [3, 2]   # /sv/lediga-lokaler/<city>/<area>/... -> area, city
+    notes: Many titles lack an area; read it from the detail text.
+
+  - id: platzer
+    priority: 11
+    name: Platzer
+    kind: Rent
+    method: sitemap
+    base_url: https://www.platzer.se
+    entry_points: ['https://www.platzer.se/sitemap.xml']
+    url_pattern: '/sv/lokaler/[^/]+-kvm/?$'
+
+  - id: newsec
+    priority: 12
+    name: Newsec
+    kind: Rent
+    method: json-api
+    base_url: https://ledigalokaler.newsec.se
+    entry_points: ['https://ledigalokaler.newsec.se/api/vacant-premises/properties']
+    listing_url_template: 'https://ledigalokaler.newsec.se/property/{id}'
+    fields: { title: title, town: headingSection.city, area: size, type: propertyType }
+    notes: Full JSON including the description.
+
+  - id: cushman-wakefield
+    priority: 13
+    name: Cushman & Wakefield
+    kind: both
+    method: skip
+    base_url: https://www.cushmanwakefield.com
+    entry_points: []
+    reason: Browser required per-visit approval; most listings appear on Objektvision. Revisit if an API/feed is agreed.
+
+  - id: cbre
+    priority: 14
+    name: CBRE
+    kind: both
+    method: skip
+    base_url: https://www.cbre.se
+    entry_points: []
+    reason: Browser required per-visit approval; most listings appear on Objektvision. Revisit if an API/feed is agreed.
+
+  - id: jll
+    priority: 15
+    name: JLL
+    kind: both
+    method: skip
+    base_url: https://www.jll.se
+    entry_points: []
+    reason: Browser required per-visit approval; most listings appear on Objektvision. Revisit if an API/feed is agreed.
+
+  - id: colliers
+    priority: 16
+    name: Colliers
+    kind: both
+    method: skip
+    base_url: https://www.colliers.com
+    entry_points: []
+    reason: Browser required per-visit approval; most listings appear on Objektvision. Revisit if an API/feed is agreed.
+
+  - id: svensk-fastighetsformedling
+    priority: 17
+    name: Svensk Fastighetsförmedling
+    kind: Buy
+    method: sitemap
+    base_url: https://www.svenskfast.se
+    entry_points: ['https://www.svenskfast.se/sitemap_sf_objects.xml']
+    url_pattern: '/kommersiellt/.*/\d+/?$'
+    notes: Kind = Buy.
+
+  - id: fastighetsbyran
+    priority: 18
+    name: Fastighetsbyrån
+    kind: Buy
+    method: skip
+    base_url: https://www.fastighetsbyran.com
+    entry_points: []
+    # Req 19.3: forbidden unless docs/permissions/fastighetsbyran.md exists.
+    forbidden: true
+    permission_file: docs/permissions/fastighetsbyran.md
+    reason: robots.txt forbids automated access without written permission (no docs/permissions/fastighetsbyran.md).
+
+  - id: municipal-land
+    priority: 19
+    name: Municipal land
+    kind: Buy (land)
+    method: skip
+    base_url: null
+    entry_points: []
+    reason: >-
+      No national aggregator. Partly covered via portals (advertiser contains "kommun").
+      Per-municipality adapters later (config/municipalities.yaml).
+
+  - id: atrium-ljungberg
+    priority: 20
+    name: Atrium Ljungberg
+    kind: Rent
+    method: sitemap
+    base_url: https://www.al.se
+    entry_points: ['https://www.al.se/sitemap.xml']
+    url_pattern: '/kontorserbjudande/hitta-lokal/[^/]+/[^/]+/[^/]+-kvm/?$'
+    town_from_path: [3, 2]   # /hitta-lokal/<city>/<area>/<slug>
+
+  - id: hufvudstaden
+    priority: 21
+    name: Hufvudstaden
+    kind: Rent
+    method: skip
+    base_url: https://www.hufvudstaden.se
+    entry_points: []
+    reason: Client-side rendered list and no sitemap.
+
+  - id: corem
+    priority: 22
+    name: Corem
+    kind: Rent
+    method: sitemap
+    base_url: https://www.corem.se
+    entry_points: ['https://www.corem.se/sitemap_index.xml']
+    url_pattern: '/lediga-lokaler/[^/]+/[^/]+/[^/]+/?$'
+    child_sitemap_pattern: 'premise-sitemap'
+    town_from_path: [2, 1]   # /lediga-lokaler/<city>/<area>/<address>/
+
+  - id: sagax
+    priority: 23
+    name: Sagax
+    kind: Rent
+    method: sitemap
+    base_url: https://www.sagaxlokaler.se
+    entry_points: ['https://www.sagaxlokaler.se/sitemap.xml']
+    url_pattern: '/[^/]+/[^/]+/[A-Za-z0-9]{16}/?$'
+
+  - id: np3
+    priority: 24
+    name: NP3
+    kind: Rent
+    method: sitemap
+    base_url: https://www.np3fastigheter.se
+    entry_points: ['https://www.np3fastigheter.se/sitemap.xml']
+    url_pattern: '/lediga-lokaler/[^/]+/?$'
+
+  - id: catena
+    priority: 25
+    name: Catena
+    kind: Rent
+    method: list-pages
+    base_url: https://www.catena.se
+    entry_points: ['https://www.catena.se/fastigheter/lediga-lokaler/']
+    anchor_text_contains: Mer information
+    notes: Listing anchors are those with the text "Mer information".
+
+  - id: ludvig
+    priority: 26
+    name: Ludvig & Co
+    kind: Buy
+    method: sitemap
+    base_url: https://www.ludvig.se
+    entry_points: ['https://www.ludvig.se/sleekmspecs_property-sitemap.xml']
+    url_pattern: '/fastigheter/[^/]+/?$'
+    notes: Formerly LRF Konsult. Kind = Buy.
+
+  - id: bolagsplatsen
+    priority: 27
+    name: Bolagsplatsen
+    kind: Buy
+    method: sitemap
+    base_url: https://www.bolagsplatsen.se
+    entry_points: ['https://www.bolagsplatsen.se/sitemap_ads.xml']
+    url_pattern: '/foretag-till-salu/[^/]+-\d+/?$'
+    # Req 17.10: keep only listings with a power figure, a power flag or an area in the main description.
+    keep_rule: power_or_flag_or_description_area
+    notes: Sidebar areas are unreliable; only areas in the main description count.
+
+  # Brief §9 groups priorities 28–34 into one row of four out-of-scope source
+  # types; each type is its own entry here.
+  - id: flex-offices
+    priority: 28
+    name: Flex offices
+    kind: Rent
+    method: skip
+    base_url: null
+    entry_points: []
+    reason: Out of scope / not recommended (per source list).
+
+  - id: verksamhetslokaler
+    priority: 29
+    name: Verksamhetslokaler.se
+    kind: Rent
+    method: skip
+    base_url: https://www.verksamhetslokaler.se
+    entry_points: []
+    reason: Out of scope / not recommended (per source list).
+
+  - id: municipal-premises-banks
+    priority: 30
+    name: Municipal premises banks
+    kind: Rent
+    method: skip
+    base_url: null
+    entry_points: []
+    reason: Out of scope / not recommended (per source list).
+
+  - id: social-media
+    priority: 31
+    name: Social media
+    kind: both
+    method: skip
+    base_url: null
+    entry_points: []
+    reason: Out of scope / not recommended (per source list).

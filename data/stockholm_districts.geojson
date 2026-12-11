@@ -1,0 +1,565 @@
+{
+ "type": "FeatureCollection",
+ "_comment": "PLACEHOLDER geometry: hexagons around approximate district centres. Replace with official boundaries.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "rinkeby-kista",
+    "name": "Rinkeby-Kista",
+    "population": 51000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.95078,
+       59.409
+      ],
+      [
+       17.93,
+       59.415
+      ],
+      [
+       17.90922,
+       59.409
+      ],
+      [
+       17.90922,
+       59.397
+      ],
+      [
+       17.93,
+       59.391
+      ],
+      [
+       17.95078,
+       59.397
+      ],
+      [
+       17.95078,
+       59.409
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "spanga-tensta",
+    "name": "Spånga-Tensta",
+    "population": 40000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.90078,
+       59.396
+      ],
+      [
+       17.88,
+       59.402
+      ],
+      [
+       17.85922,
+       59.396
+      ],
+      [
+       17.85922,
+       59.384
+      ],
+      [
+       17.88,
+       59.378
+      ],
+      [
+       17.90078,
+       59.384
+      ],
+      [
+       17.90078,
+       59.396
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "hasselby-vallingby",
+    "name": "Hässelby-Vällingby",
+    "population": 77000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.86078,
+       59.371
+      ],
+      [
+       17.84,
+       59.377
+      ],
+      [
+       17.81922,
+       59.371
+      ],
+      [
+       17.81922,
+       59.359
+      ],
+      [
+       17.84,
+       59.353
+      ],
+      [
+       17.86078,
+       59.359
+      ],
+      [
+       17.86078,
+       59.371
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "bromma",
+    "name": "Bromma",
+    "population": 79000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.96078,
+       59.344
+      ],
+      [
+       17.94,
+       59.35
+      ],
+      [
+       17.91922,
+       59.344
+      ],
+      [
+       17.91922,
+       59.332
+      ],
+      [
+       17.94,
+       59.326
+      ],
+      [
+       17.96078,
+       59.332
+      ],
+      [
+       17.96078,
+       59.344
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "kungsholmen",
+    "name": "Kungsholmen",
+    "population": 73000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       18.04578,
+       59.338
+      ],
+      [
+       18.025,
+       59.344
+      ],
+      [
+       18.00422,
+       59.338
+      ],
+      [
+       18.00422,
+       59.326
+      ],
+      [
+       18.025,
+       59.32
+      ],
+      [
+       18.04578,
+       59.326
+      ],
+      [
+       18.04578,
+       59.338
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "norrmalm",
+    "name": "Norrmalm",
+    "population": 72000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       18.07578,
+       59.349
+      ],
+      [
+       18.055,
+       59.355
+      ],
+      [
+       18.03422,
+       59.349
+      ],
+      [
+       18.03422,
+       59.337
+      ],
+      [
+       18.055,
+       59.331
+      ],
+      [
+       18.07578,
+       59.337
+      ],
+      [
+       18.07578,
+       59.349
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "ostermalm",
+    "name": "Östermalm",
+    "population": 74000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       18.11078,
+       59.348
+      ],
+      [
+       18.09,
+       59.354
+      ],
+      [
+       18.06922,
+       59.348
+      ],
+      [
+       18.06922,
+       59.336
+      ],
+      [
+       18.09,
+       59.33
+      ],
+      [
+       18.11078,
+       59.336
+      ],
+      [
+       18.11078,
+       59.348
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "sodermalm",
+    "name": "Södermalm",
+    "population": 132000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       18.09078,
+       59.32
+      ],
+      [
+       18.07,
+       59.326
+      ],
+      [
+       18.04922,
+       59.32
+      ],
+      [
+       18.04922,
+       59.308
+      ],
+      [
+       18.07,
+       59.302
+      ],
+      [
+       18.09078,
+       59.308
+      ],
+      [
+       18.09078,
+       59.32
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "hagersten-alvsjo",
+    "name": "Hägersten-Älvsjö",
+    "population": 110000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       18.01078,
+       59.304
+      ],
+      [
+       17.99,
+       59.31
+      ],
+      [
+       17.96922,
+       59.304
+      ],
+      [
+       17.96922,
+       59.292
+      ],
+      [
+       17.99,
+       59.286
+      ],
+      [
+       18.01078,
+       59.292
+      ],
+      [
+       18.01078,
+       59.304
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "skarholmen",
+    "name": "Skärholmen",
+    "population": 38000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       17.93078,
+       59.278
+      ],
+      [
+       17.91,
+       59.284
+      ],
+      [
+       17.88922,
+       59.278
+      ],
+      [
+       17.88922,
+       59.266
+      ],
+      [
+       17.91,
+       59.26
+      ],
+      [
+       17.93078,
+       59.266
+      ],
+      [
+       17.93078,
+       59.278
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "enskede-arsta-vantor",
+    "name": "Enskede-Årsta-Vantör",
+    "population": 106000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       18.08078,
+       59.288
+      ],
+      [
+       18.06,
+       59.294
+      ],
+      [
+       18.03922,
+       59.288
+      ],
+      [
+       18.03922,
+       59.276
+      ],
+      [
+       18.06,
+       59.27
+      ],
+      [
+       18.08078,
+       59.276
+      ],
+      [
+       18.08078,
+       59.288
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "skarpnack",
+    "name": "Skarpnäck",
+    "population": 48000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       18.14578,
+       59.274
+      ],
+      [
+       18.125,
+       59.28
+      ],
+      [
+       18.10422,
+       59.274
+      ],
+      [
+       18.10422,
+       59.262
+      ],
+      [
+       18.125,
+       59.256
+      ],
+      [
+       18.14578,
+       59.262
+      ],
+      [
+       18.14578,
+       59.274
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "code": "farsta",
+    "name": "Farsta",
+    "population": 59000
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       18.11078,
+       59.249
+      ],
+      [
+       18.09,
+       59.255
+      ],
+      [
+       18.06922,
+       59.249
+      ],
+      [
+       18.06922,
+       59.237
+      ],
+      [
+       18.09,
+       59.231
+      ],
+      [
+       18.11078,
+       59.237
+      ],
+      [
+       18.11078,
+       59.249
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

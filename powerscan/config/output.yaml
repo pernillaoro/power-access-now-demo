@@ -1,0 +1,16 @@
+# Property Power Scan output settings.
+output:
+  # Contact address sent in the User-Agent (Requirement 18.6).
+  # Replace with a real, monitored address before the first live run.
+  contact: powerscan@example.com
+  user_agent: 'property-power-scan/1.0 (+contact: {contact})'
+  # Optional online spreadsheet target (Requirement 5). Leave null to write local files only.
+  sheet_url: null
+
+# Polite_Fetcher settings (Requirement 18). min_interval_s must be >= 0.08.
+fetch:
+  min_interval_s: 0.5
+  max_concurrent_per_host: 5
+  timeout_s: 30
+  backoff_base_s: 2.0
+  max_refusals: 3

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "5Q8DEMO",
+    "title": "Kabelvägen 4",
+    "description": "Produktionslokal med kontor och tre portar.",
+    "propertyCardString": "Industri ▪ 6500 m2",
+    "headingSection": {"title": "Kabelvägen 4", "address": "Kabelvägen 4", "city": "Sundsvall", "zipCode": "856 33"},
+    "size": 6500,
+    "propertyType": "Industri",
+    "address": {"address": "Kabelvägen 4", "city": "Sundsvall", "area": "Sundsvall", "country": "Sverige"},
+    "infoSections": [{"title": "Fakta", "list": [{"label": "El", "value": "Elanslutning 800 kW"}]}],
+    "contactPerson": {"name": "Test Testsson", "phone": "+46700000000", "email": "test.testsson@newsec.se"},
+    "updated": "2026-11-18T20:16:22.457"
+  },
+  {
+    "id": "5Q8SMALL",
+    "title": "Diavoxvägen 12",
+    "description": "Råyta i två plan.",
+    "propertyCardString": "Kontor ▪ 115 m2",
+    "headingSection": {"address": "Diavoxvägen 12", "city": "Hägersten"},
+    "size": 115,
+    "propertyType": "Kontor",
+    "address": {"address": "Diavoxvägen 12", "city": "Hägersten", "area": "Stockholm", "country": "Sverige"},
+    "infoSections": [],
+    "contactPerson": {"name": "Test Testsson", "phone": "+46700000000", "email": "test.testsson@newsec.se"}
+  }
+]

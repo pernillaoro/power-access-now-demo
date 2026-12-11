@@ -1,0 +1,10 @@
+# Run outputs and state (re-created by each run)
+output/*
+!output/.gitkeep
+state/*
+!state/.gitkeep
+input/*
+!input/.gitkeep
+demo/
+DISCOVERY.md
+.hypothesis/

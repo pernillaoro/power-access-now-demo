@@ -1,0 +1,92 @@
+# Property Power Scan rules: thresholds, constants and regexes.
+# Single source of truth for code and tests (design "Data Models").
+# Brief: property-power-scan-spec.md §2 (scope), §5 (extraction), §6 (normalisation), §7 (dedupe).
+# Regexes are single-quoted so backslashes are literal; compile with Python `re`.
+# Unless noted, regexes are matched case-insensitively.
+
+thresholds:
+  include_kw: 130          # Req 2.1: kW_norm >= 130 -> include
+  include_m2: 1000         # Req 2.2: Size m² >= 1000 -> include
+  p1_kw: 500               # Req 12.6: kW_norm >= 500 -> P1
+  p2_kw: 50                # Req 12.7: 50 <= kW_norm < 500 -> P2
+  amps_min: 16             # Req 9.2
+  amps_max: 10000          # Req 9.2
+  amps_fuse_min: 63        # Req 12.1: kW_from_amps only when I >= 63 A
+  kw_min: 50               # Req 10.4: drop power figures < 50 kW
+  check_amps: 4000         # Req 12.10: amps > 4000 -> "check figure"
+  check_kw: 50000          # Req 12.10: kW_norm > 50000 -> "check figure"
+  dedupe_area_tol: 0.10    # Req 13.2/13.4: areas within 10 % of the larger area
+  area_min_m2: 10          # Req 8.5
+  area_max_m2: 1000000     # Req 8.5
+  remove_after_missed_runs: 3   # Req 15.6
+  regression_missing_ratio: 0.30  # Req 21.2/21.3
+
+windows:
+  amps_keyword_before: 45  # Req 9.3: chars before the figure searched for a power keyword
+  amps_keyword_after: 25   # Req 9.3: chars after the unit
+  context_chars: 60        # Req 9.6, 10.6, 10.7: ±60-char context / evidence window
+  evidence_max_chars: 250  # Req 19.5: Power text from listing <= 250 chars
+
+normalise:
+  default_voltage_v: 400   # Req 12.1
+  cos_phi: 0.95            # Req 12.1
+
+regex:
+  # Req 8.2. Group 1 = first number, group 2 = range upper bound, group 3 = unit.
+  area: '(\d{1,3}(?: \d{3})+|\d+)(?:\s?[–-]\s?(\d{1,3}(?: \d{3})+|\d+))?\s?(m²|m2|kvm)'
+  # Req 9.1. Matched case-sensitively so the bare unit is a capital "A".
+  amps: '(?<![\d.,\w])(\d{1,2} \d{3}|\d{2,4})\s?(ampere|amp|A)(?![\wåäö])'
+  # Req 10.1. Matched case-sensitively (kW, kVA, MW, MVA as written).
+  power: '(\d[\d ,.]*)\s?(kW|kVA|MW|MVA)\b'
+  # Glossary: Power_Keyword_Pattern.
+  power_keyword: '\bel\b|el[:.,]|elkap|elcentral|elförs|elanslut|säkr|ström|kapacitet|kraft|servis|abonnem|\bfas|matning|spänning|ampere|\bamp\b'
+  # Glossary: Exclusion_Terms (Req 10.5, 10.6).
+  exclusion: 'ladd|laddare|ladare|laddbox|laddstolp|solcell|solkraft|solpanel|värmepump|kylmaskin|panna|gasanslutning|fjärrvärme|reservkraft'
+  # Glossary: Grid_Terms (Req 10.6).
+  grid: 'abonnerad|anslutningseffekt|elkraft|nätanslutning|strömanslutning|El:'
+  # Req 12.2: voltage stated in the ampere context, e.g. "10 kV". Case-sensitive.
+  voltage_kv: '(\d+(?:[.,]\d+)?)\s?kV\b'
+  # Req 9.4: street/place words whose following "<n> A" is a house number.
+  street_suffix: '(?:gatan|vägen|väg|gränd|torg|allén|plan|backe|stig|led)$'
+  # Req 7.3: image/PDF file names removed before matching.
+  filename: '\S+\.(?:jpg|png|pdf|webp)\b'
+  # Req 19.4: personal contact data scrubbed from output text.
+  email: '[\w.+-]+@[\w-]+(?:\.[\w-]+)+'
+  phone: '(?<!\d)(?:\+46|0)[\d\s-]{6,14}\d(?!\d)'
+
+# Req 11.1–11.4. `case_sensitive` patterns are compiled without IGNORECASE.
+flags:
+  transformer:
+    - pattern: 'nätstation|transformatorstation|egen transformator|egna transformatorer|\btrafo\b'
+  HV:
+    - pattern: 'högspänning|mellanspänning'
+    - pattern: '\b\d+\s?kV\b'
+      case_sensitive: true
+  datacenter:
+    - pattern: 'serverhall|datacenter|datahall'
+  power mentioned:
+    - pattern: 'elkapacitet|strömkapacitet|kraftförsörjning|kraftanslutning|förstärkt el|uppsäkrad'
+
+# Req 11.5: canonical output order and labels of Power flags.
+flag_order:
+  - transformer
+  - HV
+  - datacenter
+  - power mentioned (no figure)
+  - check figure
+
+# Glossary: Strong_Flag (Req 2.3, 14.1).
+strong_flags: [transformer, HV, datacenter]
+
+# Req 12.6–12.9.
+priority_labels:
+  p1: 'P1 (≥500 kW)'
+  p2: 'P2 (50–500 kW)'
+  p3: 'P3 (<50 kW)'
+  unknown: 'Unknown – ranked by size'
+
+# Req 12.2, 12.4, 12.5. "{kv}" is the stated voltage in kV.
+basis_labels:
+  amps_default: 'Amps → kW at 400 V, cos φ 0.95'
+  amps_stated_kv: 'Amps → kW at {kv} kV (stated), cos φ 0.95'
+  stated: 'kW/MW as stated'

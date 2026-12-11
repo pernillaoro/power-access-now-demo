@@ -1,0 +1,29 @@
+﻿source,listing_count,id,url,address,city,locale_types,size_m2,size_min_m2,size_max_m2,lat,lon,geo_precision,electricity_keywords,keyword_count
+lokalguiden,2,42003458; 42003436,https://www.lokalguiden.se/lokal/1-vikingagatan-44-staden; https://www.lokalguiden.se/lokal/vikingagatan-44-staden,Vikingagatan 44,Örnsköldsvik,Kontor; Lagerlokal; Logistiklokal,7-50,7,50,63.3046952,18.7241797,,el,1
+lokalguiden,1,42003457,https://www.lokalguiden.se/lokal/kavelv%C3%A4gen-11-myckling-sj%C3%A4levad,Kavelvägen 11,Överhörnäs,Kontor; Butikslokal; Lagerlokal; Kontorshotell; Övrig lokal; Verkstad; Logistiklokal,50-600,50,600,63.285493,18.6060196,,elbilsplatser,1
+lokalguiden,1,42003438,https://www.lokalguiden.se/lokal/sidensj%C3%B6v%C3%A4gen-10,Sidensjövägen 10,Bjästa,Kontor; Lagerlokal; Logistiklokal,2500-7500,2500,7500,63.2034094,18.4925232,,belysning,1
+lokalguiden,1,41993444,https://www.lokalguiden.se/lokal/gillerbacken-13-enskede-%C3%A5rsta-vant%C3%B6r,Gillerbacken 13,Stockholm,Kontor,59,59,59,59.25329269999999,18.0290123,,el,1
+lokalguiden,1,41996603,https://www.lokalguiden.se/lokal/sj%C3%B6gatan-1b-sj%C3%B6gatan,Sjögatan 1B,Örnsköldsvik,Kontor; Lagerlokal,75,75,75,63.287418660105,18.728518545759,,,0
+lokalguiden,2,42001840; 42001842,https://www.lokalguiden.se/lokal/lasarettsgatan-13-staden; https://www.lokalguiden.se/lokal/2-lasarettsgatan-13-staden,Lasarettsgatan 13,Örnsköldsvik,Kontor,7-335,7,335,63.2901871,18.7120986,,,0
+lokalguiden,1,41998165,https://www.lokalguiden.se/lokal/4-strandgatan-21-centrum,Strandgatan 21,Örnsköldsvik,Kontor,60-1789,60,1789,63.287979392551,18.711733147502,,,0
+lokalguiden,1,42003209,https://www.lokalguiden.se/lokal/l%C3%A4roverksgatan-18,Läroverksgatan 18,Örnsköldsvik,Kontor; Butikslokal,135,135,135,63.28628842826024,18.720719940845797,,,0
+lokalguiden,1,41996598,https://www.lokalguiden.se/lokal/1-torggatan-10-centrum,Torggatan 10,Örnsköldsvik,Kontor,551,551,551,63.288888925945,18.712226271891,,,0
+lokalguiden,1,41999317,https://www.lokalguiden.se/lokal/strandgatan-7e-centrum,Strandgatan 7E,Örnsköldsvik,Butikslokal,212,212,212,63.286908406112,18.723684846918,,,0
+lokalguiden,1,41996596,https://www.lokalguiden.se/lokal/victoriaesplanaden-8-centrum,Victoriaesplanaden 8,Örnsköldsvik,Övrig lokal,930,930,930,63.286749572747,18.723133027597,,,0
+lokalguiden,1,42001354,https://www.lokalguiden.se/lokal/strandgatan-7c-centrum,Strandgatan 7C,Örnsköldsvik,Kontor; Lagerlokal,585,585,585,63.286645398183,18.723666787191,,,0
+lokalguiden,1,42003208,https://www.lokalguiden.se/lokal/framn%C3%A4sgatan-1-staden,Framnäsgatan 1,Örnsköldsvik,Butikslokal,127,127,127,63.29060947974677,18.725698120777427,,,0
+lokalguiden,1,41999062,https://www.lokalguiden.se/lokal/sj%C3%B6gatan-6f-sj%C3%B6gatan,Sjögatan 6F,Örnsköldsvik,Kontor,149,149,149,63.280995295204,18.736617743052,,,0
+lokalguiden,1,42003439,https://www.lokalguiden.se/lokal/2-stora-torget-1,Stora Torget 1,Örnsköldsvik,Övrig lokal; Restaurang,670,670,670,63.289066321415916,18.71917498845322,,,0
+lokalguiden,1,41999015,https://www.lokalguiden.se/lokal/bromsv%C3%A4gen-1-sj%C3%B6gatan,Bromsvägen 1,Örnsköldsvik,Kontor; Produktionslokal; Lagerlokal; Övrig lokal,91-1428,91,1428,63.281870247853,18.740338906646,,,0
+lokalguiden,1,41996602,https://www.lokalguiden.se/lokal/sj%C3%B6gatan-1l-sj%C3%B6gatan,Sjögatan 1L,Örnsköldsvik,Kontor,258-710,258,710,63.286489135706,18.729652046895,,,0
+lokalguiden,1,42003171,https://www.lokalguiden.se/lokal/1-nibblingsv%C3%A4gen-14,Nibblingsvägen 14,Arnäsvall,Kontor; Butikslokal; Produktionslokal; Lagerlokal; Verkstad; Logistiklokal,4400,4400,4400,63.3083079,18.773981,,,0
+lokalguiden,1,41975152,https://www.lokalguiden.se/lokal/3-%C3%A5byv%C3%A4gen-3-bista,Åbyvägen 3,Örebro,Kontor; Kontorshotell,11-425,11,425,59.265927,15.163076,,,0
+lokalguiden,1,42000104,https://www.lokalguiden.se/lokal/gymnasiev%C3%A4gen-4,Gymnasievägen 4,Skellefteå,Butikslokal,2104,2104,2104,64.7410617,20.964715,,,0
+lokalguiden,1,41991697,https://www.lokalguiden.se/lokal/2-solkraftsv%C3%A4gen-33,Solkraftsvägen 33,Stockholm,Kontor; Lagerlokal,240,240,240,59.23908,18.189762,,,0
+lokalguiden,1,41993820,https://www.lokalguiden.se/lokal/28-rosenlundsgatan-54-s%C3%B6dermalm,Rosenlundsgatan 54,Stockholm,Kontor,898,898,898,59.3116024,18.0574447,,,0
+lokalguiden,1,41994612,https://www.lokalguiden.se/lokal/3-nettov%C3%A4gen-5-veddesta,Nettovägen 5,Järfälla,Kontor; Lagerlokal; Övrig lokal,485,485,485,59.408849,17.839905,,,0
+lokalguiden,1,41987298,https://www.lokalguiden.se/lokal/10-f%C3%A4ltspatv%C3%A4gen-4-gastelyckan,Fältspatvägen 4,Lund,Kontor; Kontorshotell,10-15,10,15,55.6968602,13.2179689,,,0
+lokalguiden,1,42002228,https://www.lokalguiden.se/lokal/1-tonvalsslingan-3,Tonvalsslingan 3,Hägersten,Kontor; Butikslokal; Övrig lokal; Livsmedelslokal,102,102,102,59.2977878,18.0046349,,,0
+lokalguiden,1,41995484,https://www.lokalguiden.se/lokal/4-lindholmspiren-11-lindholmen,Lindholmspiren 11,Göteborg,Kontor,4260,4260,4260,57.70589,11.940918,,,0
+lokalguiden,1,41973464,https://www.lokalguiden.se/lokal/2-sundsgatan-16-lyckhem-huvudn%C3%A4s,Sundsgatan 16,Vänersborg,Kontor; Kontorshotell,10-15,10,15,58.3794196,12.3237379,,,0
+lokalguiden,1,41878072,https://www.lokalguiden.se/lokal/3-olof-palmes-gata-29-norrmalm,Olof Palmes Gata 29,Stockholm,Kontor; Kontorshotell,7-10,7,10,59.3346187,18.0553601,,,0

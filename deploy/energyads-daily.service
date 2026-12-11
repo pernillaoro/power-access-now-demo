@@ -1,0 +1,9 @@
+[Unit]
+Description=EnergyAds daily agents (news signals, bankruptcies, carbon intensity, listing scan)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/energyads/deploy/daily.sh
+TimeoutStartSec=8h

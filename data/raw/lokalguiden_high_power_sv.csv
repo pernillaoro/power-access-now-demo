@@ -1,0 +1,19 @@
+Nr,Adress,Ort/område,El enligt annonsen,"El (A, ca)",Yta m²,Publicerad,Uthyrare,Bedömning,Länk
+1,Bultvägen 1,Åshammar (Sandviken),"22 kV mellanspänning in, 2 egna transformatorer (1250 A + 500 A), serverhallar, reservkraft",1750,11 695,2026-10-16,Altra Fastigheter Västerås,Mycket stark – egen högspänning,Annons
+2,Stenåldersgatan 9,"Fosie, Malmö","Etablerad kraftförsörjning på minst 3000 A, kan byggas ut",3000,2 304–14 377,2026-08-18,Wihlborgs Fastigheter,Mycket stark,Annons
+3,Esbogatan 11,"Akalla, Stockholm","""30 MW Power"", del av Stockholm Data Parks, lämpligt för datacenter",,500–10 500,2026-04-29,Lokal Direkt,Mycket stark – MW-nivå,Annons
+4,Traversvägen 14,"Jordbro, Haninge","Kraftanslutning >500 A, kan utökas",500,4 000,2026-10-31,Locus Advice,"Stark, nyligen ledig",Annons
+5,Trankärrsgatan 11,"Hisings Kärra, Göteborg",Strömkapacitet 500 A,500,1 800,2026-10-13,Mileway Sweden,"Stark, nyligen ledig",Annons
+6,Gesällvägen 6,"Eriksberg, Botkyrka",Uppsäkrad till 800 A,800,1 400,2025-09-09,Promex Petro Chemical Engineering,Stark,Annons
+7,Eldarvägen 6,Täby,600 A elkapacitet,600,4 500,2025-12-05,Locus Advice,Stark,Annons
+8,Östra Hamnvägen 21,Varberg (hamnen),Kraftanslutning 500 A utöver belysning och uttag,500,300–8 300,2026-03-09,"NOD, Varbergs kommun",Stark,Annons
+9,Fläskebovägen 6,"Landvetter, Härryda","Hög strömkapacitet, totalt 500 A",500,600–4 143,2026-01-09,Loqalo,Stark,Annons
+10,Skyttbrinksvägen 12,"Tumba, Botkyrka",320 A el,320,2 340,2026-09-10,Locus Advice,Bra,Annons
+11,Bruttovägen 12,"Veddesta, Järfälla",Elcentral ca 300 A,300,753,2026-09-01,Företag & Kommersiella fastigheter,Bra,Annons
+12,Örkroken 17,"Ältaberg, Nacka",250 A in i fastigheten,250,1 034–3 700,2026-10-16,Locus Advice,Precis på gränsen,Annons
+13,Malmstensvägen 16,"Tullinge, Botkyrka",Mark/tomt med ca 250 A elkapacitet,250,2 000–5 600,2025-11-18,Locus Advice,"Mark, inte byggnad",Annons
+14,Ralavägen 1,Hallsberg,Hög el-kapacitet upp mot ca 150 MW (logistikprojekt),,5 000–100 000,2025-06-02,Panattoni,Mycket stark men nyproduktion,Annons
+15,Börje Olssons väg 8–10,"Hållsta, Eskilstuna","2,4 MW abonnerad effekt, 1,2 MW reservkraft",,3 500,2024-04-16,Företagslokaler,"Mycket stark, äldre annons",Annons
+16,Nössemarksvägen 12,Ed,"Egen 10 kV nätstation, 400 V ställverk",,200–12 000,2022-10-11,Edshus AB,"Stark, gammal annons",Annons
+17,Symmetrivägen 19,"Brunna, Upplands-Bro",Förstärkt el 200 A,200,2 953,2026-02-24,Bjurfors Näringsliv,Under 250 A,Annons
+18,Torshamnsgatan 48,Kista,Datahall (liten yta),,79,2026-09-30,Corem Property Group,"Liten, fråga om effekt",Annons

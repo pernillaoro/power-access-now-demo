@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  Constructed Lokalguiden-style detail page for tests (no real saved page exists in the repo).
+  Structure follows what scraping/scrape_lokalguiden.py and config/sources.yaml expect:
+  an embedded `var singlePremises = {...}` script, a "Visa alla bilder" gallery button before the
+  description and a "Missa inte dessa lokaler" block after it. All names, addresses and contact
+  details are fictional. Every region outside the description deliberately carries larger or
+  stronger figures (area, amperes, kW/MW, nätstation/serverhall/kV) than the description itself.
+-->
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <title>Lager- och produktionslokal, Exempelgatan 11, Hisings Kärra | Lokalguiden</title>
+  <meta name="description" content="Lagerlokal 25 000 kvm med 6 000 A och egen transformatorstation">
+  <style>
+    .hero::after { content: "20 MW"; }
+    .badge-power { width: 3000px; }
+  </style>
+  <script>
+    var singlePremises = {"id": 9990001, "address": "Exempelgatan 11", "city": {"name": "Göteborg"},
+      "types": [{"name": "Lagerlokal"}, {"name": "Produktionslokal"}],
+      "area": {"min": 1800, "max": 1800},
+      "location": {"latitude": 57.79, "longitude": 11.98},
+      "description": "Välplanerad lager- och produktionslokal om 1 800 m² i Hisings Kärra.",
+      "similarPremises": [{"title": "Serverhall 30 MW", "text": "Kraftanslutning 5 000 A, 22 kV nätstation"}]};
+  </script>
+  <script src="/static/js/app.min.js"></script>
+</head>
+<body>
+  <noscript>Aktivera JavaScript för att se alla 40 000 m² lediga lokaler.</noscript>
+
+  <header class="site-header">
+    <a class="logo" href="/">Lokalguiden</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="/lediga-lokaler/kontor">Kontor</a></li>
+        <li><a href="/lediga-lokaler/lager">Lager från 10 000 kvm</a></li>
+        <li><a href="/lediga-lokaler/datacenter">Datacenter och serverhall</a></li>
+        <li><a href="/lediga-lokaler/industri">Industri med 2 000 A elkapacitet</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <ol class="breadcrumbs">
+      <li><a href="/">Hem</a></li>
+      <li><a href="/lediga-lokaler/">Lediga lokaler</a></li>
+      <li><a href="/lediga-lokaler/goteborg">Göteborg</a></li>
+      <li>Lagerlokal</li>
+    </ol>
+
+    <div class="promo-banner sponsored">
+      <span class="label">Sponsrad</span>
+      Lagerhotell 9 000 kvm med 1 250 A säkring och 15 MW kraftanslutning via högspänning.
+    </div>
+
+    <h1 class="premises-title">Lager- och produktionslokal</h1>
+    <p class="premises-address">Exempelgatan 11, Hisings Kärra, Göteborg</p>
+
+    <section class="gallery">
+      <img src="/images/premises/9990001/fasad.jpg" alt="Fasad">
+      <img src="/images/premises/9990001/lager.jpg" alt="Lager">
+      <button type="button" class="gallery-open">Visa alla bilder</button>
+      <figure><img src="/images/premises/9990001/a.jpg" alt=""><figcaption>Planritning-12000kvm.pdf</figcaption></figure>
+      <figure><img src="/images/premises/9990001/b.png" alt=""><figcaption>Elcentral-3000A.png</figcaption></figure>
+      <figure><img src="/images/premises/9990001/c.webp" alt=""><figcaption>Datahall-8MW.webp</figcaption></figure>
+      <figure><img src="/images/premises/9990001/d.jpg" alt=""><figcaption>Ställverk-10kV.jpg</figcaption></figure>
+    </section>
+
+    <section class="premises-description">
+      <h2>Beskrivning</h2>
+      <p>Välplanerad lager- och produktionslokal om 1&nbsp;800&nbsp;m² i Hisings Kärra. Lokalen består av
+      lager om 1 600 m² med 7 m takhöjd samt kontor och personalutrymmen om 200 m².</p>
+      <p>Fastigheten har en strömkapacitet på <strong>500 A</strong> och en abonnerad effekt om 350 kW,
+      med möjlighet att utöka till 0,6 MW. Egen nätstation finns på tomten.</p>
+      <p>Två höga portar, varav en med lastbrygga, och gott om parkering på egen tomt.
+      På taket finns en 120 kW solcellsanläggning. Tillträde enligt överenskommelse.</p>
+    </section>
+
+    <dl class="premises-facts">
+      <dt>Typ:</dt><dd>Lagerlokal, Produktionslokal</dd>
+      <dt>Yta:</dt><dd>1 800 m²</dd>
+      <dt>Hyra:</dt><dd>Enligt överenskommelse</dd>
+      <dt>Publicerad:</dt><dd>2026-10-13</dd>
+    </dl>
+
+    <section class="similar-premises">
+      <h2>Liknande lokaler i närheten</h2>
+      <article class="premises-card">
+        <h3>Produktionslokal, Exempelvägen 4</h3>
+        <p>Kraftförsörjning 2 500 A, egen transformatorstation.</p>
+      </article>
+      <article class="premises-card">
+        <h3>Serverhall, Provgatan 2</h3>
+        <p>Serverhall med 12 MW abonnerad effekt och 20 kV matning.</p>
+      </article>
+    </section>
+
+    <section class="landlord">
+      <h2>Uthyrare &amp; kontaktpersoner</h2>
+      <p>Exempel Fastigheter AB</p>
+      <button type="button">Visa telefonnummer</button>
+      <form class="contact-form" action="/intresseanmalan" method="post">
+        <label>Namn <input name="name"></label>
+        <label>Meddelande <textarea name="message"></textarea></label>
+        <button type="submit">Skicka intresseanmälan</button>
+      </form>
+    </section>
+
+    <h2 class="section-title">Missa inte dessa lokaler</h2>
+    <div class="premises-list">
+      <article class="premises-card">
+        <h3>Logistiklokal 6 000 m²</h3>
+        <p>Elservis 4 000 A och 40 MW tillgänglig effekt, högspänning in.</p>
+      </article>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <h3>Populära sökningar</h3>
+    <p>Lokaler med 1 200 A, mellanspänning 20 kV, 30 000 kvm</p>
+  </aside>
+
+  <footer class="site-footer">
+    <p>Lokalguiden listar över 50 000 m² och 90 MW anslutna lokaler. © 2026 Lokalguiden.</p>
+  </footer>
+</body>
+</html>

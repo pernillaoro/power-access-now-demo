@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.env
+*.db
+node_modules/
+frontend/dist/
+
+# Scraper page cache (large; re-created on each run)
+scraping/.cache_lokaler/
+scraping/power_out/
+scraping/prospects.json
+/output/
+# Public Bolagsverket/SCB bulk downloads (too large for GitHub; re-downloadable)
+scraping/bankrupcyScraper/data/*.zip

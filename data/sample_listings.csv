@@ -1,0 +1,15 @@
+source,url,address,city,lat,lon,locale_types,size_min_m2,size_max_m2,deal_type,text
+synthetic-sample,https://example.invalid/sample/1,Exempelvägen 1,Västberga,59.296,17.99,Lagerlokal; Logistiklokal,2000,4800,rent,"Modern logistikfastighet med goda kommunikationer. Anslutning 3 MW, 450 kW tillgängligt idag, kan utökas till 1 MW efter nätförstärkning. Fri takhöjd 9 meter."
+synthetic-sample,https://example.invalid/sample/2,Exempelvägen 2,Rosersberg,59.585,17.885,Logistiklokal; Lagerlokal,8000,12000,rent,"Nybyggt logistiklager nära Arlanda. Ledig effekt idag: 1,2 MW för ny hyresgäst. Egen nätstation på tomten."
+synthetic-sample,https://example.invalid/sample/3,Exempelvägen 3,Jordbro,59.142,18.135,Industrilokal; Produktionslokal,3500,3500,sale,Industrifastighet till salu. 790 kW kan tas ut idag. Ytterligare 500 kW kan tillkomma vid uppsäkring under 2027.
+synthetic-sample,https://example.invalid/sample/4,Exempelvägen 4,Kungens kurva,59.271,17.92,Verkstad; Lagerlokal,900,1400,rent,Verkstadslokal med kontorsdel. Tillgänglig effekt idag 710 kW. Port 5x5 meter.
+synthetic-sample,https://example.invalid/sample/5,Exempelvägen 5,Högdalen,59.263,18.045,Verkstad,300,450,rent,Mindre verkstad med traverskran. Idag finns 60 kW ledigt. Uppsäkring till 250 kW möjlig efter ansökan hos nätägaren.
+synthetic-sample,https://example.invalid/sample/6,Exempelvägen 6,Arlandastad,59.611,17.876,Industrimark,20000,45000,sale,Detaljplanerad industrimark. Elanslutning 10 MW planerad 2028. Kan utökas med 5 MW efter nätförstärkning.
+synthetic-sample,https://example.invalid/sample/7,Exempelvägen 7,Södertälje,59.185,17.66,Produktionslokal; Lagerlokal,6000,6000,rent,Produktionsanläggning med eget ställverk och transformator 1 600 kVA.
+synthetic-sample,https://example.invalid/sample/8,Exempelvägen 8,Ulvsunda,59.343,17.95,Lagerlokal,700,700,rent,Lager med lastbrygga. Huvudsäkring 3x250A.
+synthetic-sample,https://example.invalid/sample/9,Exempelvägen 9,Lunda,59.383,17.875,Lagerlokal; Verkstad,1200,2000,rent,Flexibla lager- och verkstadsytor. God elkapacitet för produktion.
+synthetic-sample,https://example.invalid/sample/10,Exempelvägen 10,Länna,59.215,18.155,Industrilokal,2500,2500,rent,Industrilokal med kranbanor. Anslutningseffekt 2 MW.
+synthetic-sample,https://example.invalid/sample/11,Exempelvägen 11,Upplands Väsby,59.505,17.9,Lagerlokal,1500,1500,rent,"Lager med solcellsanläggning på taket, 300 kWp. Fyra laddboxar à 22 kW."
+synthetic-sample,https://example.invalid/sample/12,Exempelvägen 12,Kista,59.405,17.95,Kontor,200,600,rent,Ljusa kontor nära tunnelbanan. Laddplatser i garaget.
+synthetic-sample,https://example.invalid/sample/13,Exempelvägen 1,Västberga,59.2961,17.9901,Lagerlokal,4800,4800,rent,"Lager i Västberga. 3 MW nätanslutning, varav 450 kW tillgängligt för ny hyresgäst."
+synthetic-sample,https://example.invalid/sample/14,Exempelvägen 14,Frihamnen,59.343,18.115,Logistiklokal; Terminal,5000,9000,both,"Hamnnära terminal. Tillgänglig kapacitet idag 2 MW, kan utökas till 4 MW 2029 efter ombyggnad av ställverk."

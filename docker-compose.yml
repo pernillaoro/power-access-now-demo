@@ -1,0 +1,64 @@
+# Production stack: Caddy (ports 80/443) -> FastAPI -> PostgreSQL.
+# Needs a .env file next to this one (copy .env.example). Start with:
+#   docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: energyads
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: energyads
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U energyads -d energyads"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://energyads:${POSTGRES_PASSWORD}@db:5432/energyads
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      ENTSOE_TOKEN: ${ENTSOE_TOKEN:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      NEWS_LLM_MODEL: ${NEWS_LLM_MODEL:-claude-haiku-5-5}
+      # powerscan's User-Agent contact (a monitored address or URL). Unset: the daily
+      # listing scan is skipped.
+      POWERSCAN_CONTACT: ${POWERSCAN_CONTACT:-}
+      CARBON_SOURCE: ${CARBON_SOURCE:-}
+      ELECTRICITYMAPS_API_KEY: ${ELECTRICITYMAPS_API_KEY:-}
+      ELECTRICITYMAPS_API_KEYS: ${ELECTRICITYMAPS_API_KEYS:-}
+      ELECTRICITYMAPS_PLAN: ${ELECTRICITYMAPS_PLAN:-free}
+      ELECTRICITYMAPS_EMISSION_FACTOR: ${ELECTRICITYMAPS_EMISSION_FACTOR:-lifecycle}
+      ELECTRICITYMAPS_API_URL: ${ELECTRICITYMAPS_API_URL:-https://api.electricitymaps.com/v3}
+    volumes:
+      # powerscan's memory between runs (first seen, removals, geocode cache) and its files.
+      - powerscan_state:/srv/powerscan/state
+      - powerscan_output:/srv/powerscan/output
+      - powerscan_input:/srv/powerscan/input
+      # The bankruptcy scraper's downloads, caches and output.
+      - bankruptcy:/srv/bankruptcy
+    depends_on:
+      db: { condition: service_healthy }
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [api]
+
+volumes:
+  dbdata:
+  caddy_data:
+  powerscan_state:
+  powerscan_output:
+  powerscan_input:
+  bankruptcy:

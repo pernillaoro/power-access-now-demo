@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "powerscan"
+version = "0.1.0"
+description = "Property Power Scan: Swedish commercial premises likely to have a large electrical connection."
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "PyYAML>=6.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "hypothesis>=6.100",
+]
+sheets = [
+    "gspread>=6",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+# Run from EnergyAds/powerscan/. "." makes `src` importable; ".." makes the
+# shared `scraping/common.py` helpers (Polite, fold, sitemap_urls) importable
+# as `scraping.common` without modifying the existing scrapers.
+testpaths = ["tests"]
+pythonpath = [".", ".."]

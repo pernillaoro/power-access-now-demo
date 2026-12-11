@@ -1,0 +1,13 @@
+# Brief §13 / Requirement 21.1: expected top sites of the first manual run (2026-12-05).
+# Matched against Master by Address_Key (street + first house number).
+sites:
+  - { address: Esbogatan 11, town: Akalla, note: '30 MW, up to 150 MW' }
+  - { address: Ralavägen 1, town: Hallsberg, note: '~150 MW' }
+  - { address: Munksjögatan 8–10, town: Jönköping, note: 'up to 20 MW' }
+  - { address: Astraallén 11, town: '', note: '13 MW' }
+  - { address: Gränsbovägen 8, town: '', note: '3,000 A' }
+  - { address: Stenåldersgatan 9, town: Malmö, note: '3,000 A' }
+  - { address: Vinkelgatan 1, town: Malmö, note: '2,300 kW HV subscription' }
+  - { address: Kantyxegatan 2, town: Malmö, note: '1,600 A' }
+  - { address: Exportgatan 19, town: Göteborg, note: '1,250 A' }
+  - { address: Bultvägen 1, town: Åshammar, note: '1,250 A' }

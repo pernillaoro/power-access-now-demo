@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the EnergyAds daily agents at 06:00 (listing scan after them, outside portal peak hours)
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 Europe/Stockholm
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
